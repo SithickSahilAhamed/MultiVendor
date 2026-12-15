@@ -20,6 +20,8 @@ Start with the [frontend README](sunfara/README.md) and [backend README](sunfara
 
 ## Run locally
 
+The API in this checkout targets .NET 9. Install the .NET 9 SDK to run it locally as checked in. [Microsoft ended support for .NET 9 on November 10, 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
+
 Single local API URL: **`http://localhost:5187`**
 
 ```bash
@@ -30,10 +32,17 @@ dotnet run --project sunfara-backend-dotnet/src/Sunfara.Api/Sunfara.Api.csproj
 cd sunfara && python -m http.server 8000
 ```
 
-Smoke:
+Basic API health check (HTTP only):
 
 ```bash
-curl -sS -D - http://localhost:5187/api/health -o /dev/null | head
+curl -fsS http://localhost:5187/api/health
+```
+
+This checks the local endpoint's HTTP response. It does not test Firestore connectivity, sign-in, or checkout. For backend unit tests and isolated Firestore emulator tests, see the [test workflow](.github/workflows/test.yml). Serving `sunfara/` on localhost does not isolate Firebase; the frontend still uses its configured project.
+
+Repository checks:
+
+```bash
 bash scripts/assert-authoritative-stack.sh
 node scripts/xss-escape-fixtures.mjs
 ```

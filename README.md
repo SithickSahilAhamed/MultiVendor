@@ -40,6 +40,8 @@ curl -fsS http://localhost:5187/api/health
 
 This checks the local endpoint's HTTP response. It does not test Firestore connectivity, sign-in, or checkout. For backend unit tests and isolated Firestore emulator tests, see the [test workflow](.github/workflows/test.yml). Serving `sunfara/` on localhost does not isolate Firebase; the frontend still uses its configured project.
 
+The storefront loads products, categories, and vendors from the API independently. A successful empty list stays empty. If a request fails, the affected list may show bundled JSON instead. Editing that JSON does not update the API catalog, and a populated storefront does not prove the API is reachable. See the [catalog loading policy](sunfara/js/catalog-load-policy.js).
+
 Repository checks:
 
 ```bash

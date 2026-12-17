@@ -29,8 +29,10 @@ Single local API URL: **`http://localhost:5187`**
 dotnet run --project sunfara-backend-dotnet/src/Sunfara.Api/Sunfara.Api.csproj
 
 # Frontend (serve sunfara/)
-cd sunfara && python -m http.server 8000
+cd sunfara && python -m http.server --bind localhost 8000
 ```
+
+Open `http://localhost:8000` on the same machine. The [storefront’s API selector](sunfara/index.html) uses the local API on `localhost` or `127.0.0.1`. Use `localhost:8000` because that is the origin allowed by the checked-in API configuration. A LAN IP or preview hostname selects the hosted API instead, even if it serves the same frontend files.
 
 Basic API health check (HTTP only):
 
